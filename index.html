@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitalGlow DrCutiva Scan by PMP DrCutiva</title>
+  <meta
+    name="description"
+    content="Calculadora metabólica web para evaluar IMC, riesgo abdominal e índice VitalGlow."
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-glow background-glow-left"></div>
+  <div class="background-glow background-glow-right"></div>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">VitalGlow DrCutiva Scan™</span>
+        <h1>Una lectura elegante de señales metabólicas esenciales.</h1>
+        <p class="lead">
+          Evalúa composición corporal y riesgo abdominal en segundos con una experiencia
+          visual premium, médica y tecnológica.
+        </p>
+
+        <div class="hero-metrics">
+          <article class="metric-chip">
+            <span class="metric-label">Análisis</span>
+            <strong>IMC + cintura</strong>
+          </article>
+          <article class="metric-chip">
+            <span class="metric-label">Resultado</span>
+            <strong>Índice 0-100</strong>
+          </article>
+          <article class="metric-chip">
+            <span class="metric-label">Lectura</span>
+            <strong>Clínica simple</strong>
+          </article>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="scan-ring scan-ring-outer"></div>
+        <div class="scan-ring scan-ring-middle"></div>
+        <div class="scan-ring scan-ring-inner"></div>
+        <div class="scan-core">
+          <span class="scan-core-label">Metabolic Scan</span>
+          <strong>PMP DrCutiva</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator-grid">
+      <section class="panel input-panel">
+        <div class="panel-heading">
+          <span class="panel-kicker">Entrada clínica</span>
+          <h2>Completa tus datos</h2>
+        </div>
+
+        <form id="metabolic-form" class="metabolic-form">
+          <label>
+            <span>Peso (kg)</span>
+            <input id="weight" name="weight" type="number" min="20" max="300" step="0.1" placeholder="Ej. 68.5" required>
+          </label>
+
+          <label>
+            <span>Estatura (cm)</span>
+            <input id="height" name="height" type="number" min="100" max="250" step="1" placeholder="Ej. 173" required>
+          </label>
+
+          <label>
+            <span>Edad</span>
+            <input id="age" name="age" type="number" min="18" max="100" step="1" placeholder="Ej. 37" required>
+          </label>
+
+          <label>
+            <span>Sexo biológico para este cálculo</span>
+            <select id="sex" name="sex" required>
+              <option value="">Selecciona</option>
+              <option value="female">Femenino</option>
+              <option value="male">Masculino</option>
+              <option value="other">Otro / intersexual</option>
+              <option value="undisclosed">Prefiero no decirlo</option>
+            </select>
+          </label>
+
+          <label id="reference-wrapper" class="conditional-field hidden-field">
+            <span>Parámetro fisiológico de referencia para el cálculo abdominal</span>
+            <select id="abdominal-reference" name="abdominalReference">
+              <option value="">Selecciona</option>
+              <option value="female">Usar referencia femenina</option>
+              <option value="male">Usar referencia masculina</option>
+              <option value="omit">Omitir cintura abdominal del índice</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Circunferencia abdominal (cm)</span>
+            <input id="waist" name="waist" type="number" min="40" max="200" step="0.1" placeholder="Ej. 84" required>
+          </label>
+
+          <button class="primary-button" type="submit">Analizar metabolismo</button>
+        </form>
+      </section>
+
+      <section class="panel results-panel" id="results-panel">
+        <div class="panel-heading">
+          <span class="panel-kicker">Resultado premium</span>
+          <h2>Lectura VitalGlow</h2>
+        </div>
+
+        <div class="score-shell">
+          <div class="score-orbit"></div>
+          <div class="score-content">
+            <span class="score-caption">Índice VitalGlow</span>
+            <strong id="vital-score">--</strong>
+            <span class="score-range">de 100</span>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card">
+            <span class="result-label">Estado VitalGlow</span>
+            <strong id="vital-classification">--</strong>
+            <p id="vital-summary">Tu clasificación aparecerá al completar el análisis.</p>
+          </article>
+
+          <article class="result-card">
+            <span class="result-label">IMC</span>
+            <strong id="bmi-value">--</strong>
+            <p id="bmi-classification">Completa el formulario para ver tu clasificación.</p>
+          </article>
+
+          <article class="result-card">
+            <span class="result-label">Riesgo abdominal</span>
+            <strong id="waist-risk-level">--</strong>
+            <p id="waist-risk-detail">La cintura aporta una señal metabólica clave.</p>
+          </article>
+        </div>
+
+        <article class="interpretation-card">
+          <span class="result-label">Interpretación clínica sencilla</span>
+          <p id="waist-note" class="waist-note hidden-field">
+            Resultado orientativo calculado sin componente de circunferencia abdominal.
+          </p>
+          <p id="clinical-interpretation">
+            Tu resultado integrará peso, talla, edad y cintura para ofrecer una señal práctica
+            sobre tu estado metabólico actual.
+          </p>
+        </article>
+
+        <article class="motivation-card">
+          <p id="motivation-message">
+            Cada ajuste sostenido mejora tu panorama metabólico. Tu siguiente decisión sí cuenta.
+          </p>
+          <a
+            class="cta-button"
+            href="https://wa.me/573003760175?text=Hola%20Doctor%20Cutiva,%20acabo%20de%20realizar%20mi%20VitalGlow%20DrCutiva%20Scan%E2%84%A2%20y%20quiero%20mejorar%20mi%20metabolismo.%20Deseo%20m%C3%A1s%20informaci%C3%B3n."
+            target="_blank"
+            rel="noopener noreferrer"
+          >Quiero mejorar mi metabolismo</a>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
